@@ -152,7 +152,6 @@
             animation: boxShake 0.45s ease-in-out infinite;
         }
     </style>
-    <!-- Offline support: sw.js must be uploaded beside this index.html -->
 </head>
 <body class="text-stone-800 min-h-screen flex flex-col antialiased selection:bg-rose-200 selection:text-burgundy">
 
@@ -747,12 +746,28 @@
     </div>
 
     <script type="module">
-(function () {
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        (function () {
             'use strict';
 
             // --- Constants ---
-            // Dữ liệu được lưu cục bộ trên từng trình duyệt/thiết bị.
-            const STORAGE_KEY = 'our-wishlist-state-v1';
+            // DÁN firebaseConfig lấy từ Firebase Console vào các trường bên dưới.
+            // Không điền private key/service account vào file HTML.
+            const appId = 'our-wishlist-couple';
+            const firebaseConfig = {
+  apiKey: "AIzaSyAqTTlncqlEv6Skl_wfQwPt9tLKGdDhX0Y",
+  authDomain: "hminhiutho-baf25.firebaseapp.com",
+  projectId: "hminhiutho-baf25",
+  storageBucket: "hminhiutho-baf25.firebasestorage.app",
+  messagingSenderId: "409649635016",
+  appId: "1:409649635016:web:b931d900623809c5e8cffd",
+  measurementId: "G-XXFYXEH6H3"
+};
+            const SHARED_COLLECTION = 'our_wishlist_shared';
+            const SHARED_DOC_ID = 'couple_state';
             const CATEGORY_ICONS = {
                 'Quần áo / Phụ kiện': '👗',
                 'Mỹ phẩm / Nước hoa': '💄',
@@ -825,7 +840,7 @@
             let lastPoolKey = '';
             let lastPickedId = null;
 
-            // --- Offline-first Storage & Connection Status ---
+            // --- Cloud Sync Helpers ---
             function setSyncStatus(text, isLive = false) {
                 const syncEl = document.getElementById('sync-status');
                 if (!syncEl) return;
@@ -835,83 +850,92 @@
                     : 'text-[10px] sm:text-xs text-rose-500 font-medium mt-0.5 truncate';
             }
 
-            function updateConnectionStatus() {
-                if (navigator.onLine) {
-                    setSyncStatus('● Online • Đã lưu trên thiết bị', true);
-                } else {
-                    setSyncStatus('● Offline • Đang lưu trên thiết bị', false);
-                }
-            }
-
-            function loadLocalState() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    if (!saved) return false;
-                    const parsed = JSON.parse(saved);
-                    if (!parsed || typeof parsed !== 'object') return false;
-
-                    state = {
-                        displayNames: {
-                            em: parsed.displayNames?.em || DEFAULT_STATE.displayNames.em,
-                            anh: parsed.displayNames?.anh || DEFAULT_STATE.displayNames.anh
-                        },
-                        specialDay: parsed.specialDay || { ...DEFAULT_STATE.specialDay },
-                        items: Array.isArray(parsed.items) ? parsed.items : [...DEFAULT_STATE.items],
-                        notes: Array.isArray(parsed.notes) ? parsed.notes : [...DEFAULT_STATE.notes]
-                    };
-                    if (Number.isFinite(Number(parsed.currentBudget))) {
-                        currentBudget = Math.max(50000, Number(parsed.currentBudget));
-                    }
-                    return true;
-                } catch (err) {
-                    console.error('Không thể đọc dữ liệu đã lưu:', err);
-                    setSyncStatus('Không đọc được dữ liệu đã lưu', false);
-                    return false;
-                }
-            }
-
             async function saveState() {
-                if (isRemoteUpdate) return;
+                if (!isCloudReady || !db || !currentUser || isRemoteUpdate) {
+                    setSyncStatus('Đang chờ kết nối...', false);
+                    return;
+                }
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    setSyncStatus('Đang đồng bộ...', false);
+                    const stateRef = doc(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION, SHARED_DOC_ID);
+                    await setDoc(stateRef, {
                         displayNames: state.displayNames || { em: 'Thỏ', anh: 'Hiếu Minh' },
                         specialDay: state.specialDay || { ...DEFAULT_STATE.specialDay },
                         items: Array.isArray(state.items) ? state.items : [],
                         notes: Array.isArray(state.notes) ? state.notes : [],
-                        currentBudget,
-                        savedAt: Date.now()
-                    }));
-                    updateConnectionStatus();
+                        updatedAt: Date.now()
+                    });
+                    setSyncStatus('● Đã đồng bộ lên đám mây', true);
                 } catch (err) {
-                    console.error('Lỗi lưu dữ liệu trên thiết bị:', err);
-                    setSyncStatus('Không thể lưu dữ liệu trên thiết bị', false);
-                    showToast('Bộ nhớ trình duyệt có thể đã đầy. Hãy xuất dữ liệu hoặc giải phóng dung lượng.');
+                    console.error('Lỗi khi đồng bộ dữ liệu:', err);
+                    setSyncStatus('Lỗi đồng bộ dữ liệu', false);
                 }
             }
 
-            function initOfflineSupport() {
-                updateConnectionStatus();
-                window.addEventListener('online', updateConnectionStatus);
-                window.addEventListener('offline', updateConnectionStatus);
+            async function initCloudSync() {
+                if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'DAN_API_KEY' ||
+                    !firebaseConfig.projectId || firebaseConfig.projectId === 'DAN_PROJECT_ID' ||
+                    !firebaseConfig.appId || firebaseConfig.appId === 'DAN_APP_ID') {
+                    setSyncStatus('Chưa nhập cấu hình Firebase', false);
+                    return;
+                }
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    try {
+                        await enableIndexedDbPersistence(db);
+                    } catch (cacheError) {
+                        // Multi-tab hoặc trình duyệt không hỗ trợ persistence: vẫn tiếp tục online.
+                        console.warn('Không bật được Firestore offline cache:', cacheError.code || cacheError);
+                    }
+                    auth = getAuth(app);
 
-                // Service Worker phải được đặt cùng cấp với index.html trong thư mục GitHub Pages.
-                if ('serviceWorker' in navigator && window.isSecureContext) {
-                    navigator.serviceWorker.register('./sw.js', { scope: './' })
-                        .then(() => {
-                            if (navigator.onLine) {
-                                setSyncStatus('● Online • Đã bật hỗ trợ offline', true);
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (!currentUser) return;
+
+                    isCloudReady = true;
+                    const stateRef = doc(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION, SHARED_DOC_ID);
+
+                    onSnapshot(
+                        stateRef,
+                        (snapshot) => {
+                            if (!snapshot.exists()) {
+                                // Khởi tạo dữ liệu mẫu lần đầu nếu chưa có trên hệ thống
+                                saveState();
+                                return;
                             }
-                        })
-                        .catch(err => {
-                            console.error('Không thể đăng ký Service Worker:', err);
-                            setSyncStatus(navigator.onLine
-                                ? 'Online • Chưa bật được bộ nhớ offline'
-                                : 'Offline • Một số tài nguyên có thể chưa được lưu', false);
-                        });
-                } else {
-                    setSyncStatus(navigator.onLine
-                        ? 'Online • Trình duyệt chưa hỗ trợ offline đầy đủ'
-                        : 'Offline • Trình duyệt chưa hỗ trợ offline đầy đủ', false);
+                            const data = snapshot.data();
+                            if (!data) return;
+
+                            isRemoteUpdate = true;
+                            const names = data.displayNames || {};
+                            state = {
+                                displayNames: {
+                                    em: names.em || 'Thỏ',
+                                    anh: names.anh || 'Hiếu Minh'
+                                },
+                                specialDay: data.specialDay || { ...DEFAULT_STATE.specialDay },
+                                items: Array.isArray(data.items) ? data.items : [],
+                                notes: Array.isArray(data.notes) ? data.notes : []
+                            };
+                            resetDrawBag();
+                            render();
+                            isRemoteUpdate = false;
+                            setSyncStatus('● Trực tuyến • Đã đồng bộ hai chiều', true);
+                        },
+                        (error) => {
+                            console.error('Lỗi lắng nghe dữ liệu:', error);
+                            setSyncStatus('Mất kết nối đồng bộ', false);
+                        }
+                    );
+                } catch (err) {
+                    console.error('Không thể khởi tạo đồng bộ trực tuyến:', err);
+                    setSyncStatus('Lỗi kết nối trực tuyến', false);
                 }
             }
 
@@ -1734,7 +1758,6 @@
                     const val = Math.max(50000, Number(rawVal) || 100000);
                     currentBudget = val;
                     resetDrawBag();
-                    saveState();
                     render();
                 }
                 document.getElementById('budget-slider').addEventListener('input', (e) => handleBudgetChange(e.target.value));
@@ -1795,11 +1818,10 @@
             }
 
             // --- Initialize ---
-            loadLocalState();
             spawnAmbientParticles();
             bindEvents();
             render();
-            initOfflineSupport();
+            initCloudSync();
         })();
     </script>
 </body>
