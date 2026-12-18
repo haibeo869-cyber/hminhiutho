@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wishlist — Danh sách quà tặng cặp đôi</title>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FFF5F5',
+                        cherry: '#DC2626',
+                        crimson: '#B91C1C',
+                        burgundy: '#881337',
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px rgba(185, 28, 28, 0.10)',
+                        card: '0 4px 20px rgba(153, 27, 27, 0.06)',
+                        glow: '0 0 32px rgba(220, 38, 38, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FFF5F5;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.6) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(253, 164, 175, 0.35) 0px, transparent 45%),
+                radial-gradient(at 100% 100%, rgba(254, 226, 226, 0.7) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(255, 228, 230, 0.55) 0px, transparent 45%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        /* Floating background particles */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.2;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.26; }
+            85% { opacity: 0.2; }
+            100% { transform: translateY(-12vh) rotate(25deg) scale(1.1); opacity: 0; }
+        }
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Shimmer effect on primary buttons */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3.8s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            40%, 100% { left: 160%; }
+        }
+        /* Hover lift */
+        .card-lift {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-3px);
+        }
+        /* Confetti particle */
+        .confetti-piece {
+            position: fixed;
+            top: -14px;
+            z-index: 70;
+            pointer-events: none;
+            border-radius: 3px;
+            animation: confettiFall 2.6s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(96vh) rotate(680deg); opacity: 0; }
+        }
+        /* Custom range slider */
+        input[type="range"].budget-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #FECDD3 0%, #DC2626 100%);
+            outline: none;
+        }
+        input[type="range"].budget-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #881337;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(136, 19, 55, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].budget-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].budget-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #881337;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(136, 19, 55, 0.35);
+            cursor: pointer;
+        }
+        /* Shake animation for gift box during shuffle */
+        @keyframes boxShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.06); }
+            40% { transform: rotate(10deg) scale(1.08); }
+            60% { transform: rotate(-8deg) scale(1.06); }
+            80% { transform: rotate(8deg) scale(1.04); }
+        }
+        .shake-active {
+            animation: boxShake 0.45s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-stone-800 min-h-screen flex flex-col antialiased selection:bg-rose-200 selection:text-burgundy">
+
+    <!-- Ambient floating background particles -->
+    <div id="ambient-particles" aria-hidden="true"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2 sm:px-0"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 glass-card border-b border-rose-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cherry to-burgundy text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="heart" class="w-5 h-5 fill-white/25"></i>
+                </div>
+                <div class="truncate">
+                    <h1 class="font-serif font-bold text-lg sm:text-xl text-burgundy leading-none">Our Wishlist</h1>
+                    <p id="sync-status" class="text-[10px] sm:text-xs text-rose-500 font-medium mt-0.5 truncate">Đang kết nối trực tuyến...</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="share-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-burgundy border border-rose-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Chia sẻ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Couple Hero Banner & Editable Countdown -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-burgundy via-crimson to-rose-600 text-white p-5 sm:p-7 shadow-soft">
+            <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-2.5 flex-1">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold tracking-wide">
+                        <span>💕</span>
+                        <span>Không gian quà tặng bí mật của hai đứa</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+                        <span id="hero-em-name">Thỏ</span>
+                        <span class="text-rose-200 font-normal mx-1">&amp;</span>
+                        <span id="hero-anh-name">Hiếu Minh</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-rose-100 max-w-lg">
+                        Ghi lại những món quà ao ước, cân đối ví tiền thông minh và để vòng quay ngẫu nhiên mang đến bất ngờ trọn vẹn.
+                    </p>
+                    <!-- Live "Vừa ví tiền" progress bar -->
+                    <div class="pt-1 max-w-sm">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-rose-100 mb-1">
+                            <span>Tỷ lệ quà vừa ví tiền</span>
+                            <span id="hero-match-pct">0%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+                            <div id="hero-match-bar" class="h-full rounded-full bg-gradient-to-r from-rose-200 to-white transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Editable Countdown Widget -->
+                <button id="edit-countdown-btn" type="button" class="group text-left bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 rounded-2xl p-4 transition-all shrink-0 flex items-center gap-3.5" title="Nhấn để chỉnh ngày đặc biệt">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition">
+                        📅
+                    </div>
+                    <div>
+                        <p id="countdown-title" class="text-[11px] uppercase tracking-wider text-rose-100 font-semibold flex items-center gap-1">
+                            <span>Ngày đặc biệt</span>
+                            <i data-lucide="pencil" class="w-3 h-3 opacity-80"></i>
+                        </p>
+                        <p id="countdown-days" class="font-serif text-2xl font-bold leading-tight">-- ngày</p>
+                        <p id="countdown-date-label" class="text-[11px] text-rose-100/90">Chạm để chọn ngày</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Profile Switcher & Add Gift Button -->
+        <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
+            <div class="glass-card rounded-2xl p-1.5 border border-rose-200/80 shadow-card inline-flex items-center gap-1.5 self-start w-full sm:w-auto">
+                <div class="flex items-center gap-1 flex-1 sm:flex-none">
+                    <button id="switch-em-btn" type="button" class="profile-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cherry to-burgundy text-white shadow-sm">
+                        <span>🎀</span>
+                        <span id="name-em-label">Thỏ</span>
+                    </button>
+                    <button id="rename-em-btn" type="button" class="p-2 rounded-xl text-rose-400 hover:text-burgundy hover:bg-rose-50 transition" title="Đổi tên hiển thị">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-1 flex-1 sm:flex-none">
+                    <button id="switch-anh-btn" type="button" class="profile-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50">
+                        <span>🎁</span>
+                        <span id="name-anh-label">Hiếu Minh</span>
+                    </button>
+                    <button id="rename-anh-btn" type="button" class="p-2 rounded-xl text-rose-400 hover:text-burgundy hover:bg-rose-50 transition" title="Đổi tên hiển thị">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button id="open-add-modal-btn" type="button" class="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-crimson to-burgundy hover:opacity-95 text-white font-semibold text-sm shadow-soft transition active:scale-[0.98]">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Thêm món quà mới</span>
+            </button>
+        </section>
+
+        <!-- 4-Tab Navigation Bar -->
+        <nav class="glass-card rounded-2xl p-1.5 border border-rose-200/80 shadow-card flex gap-1.5 overflow-x-auto" aria-label="Điều hướng chính">
+            <button type="button" data-tab="list" class="nav-tab flex-1 min-w-[130px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-crimson to-cherry text-white shadow-sm">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+                <span>Danh sách quà</span>
+            </button>
+            <button type="button" data-tab="random" class="nav-tab flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50">
+                <i data-lucide="dices" class="w-4 h-4"></i>
+                <span>Bốc thăm may mắn</span>
+            </button>
+            <button type="button" data-tab="notes" class="nav-tab flex-1 min-w-[125px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50">
+                <i data-lucide="sticky-note" class="w-4 h-4"></i>
+                <span>Góc nhắn nhủ</span>
+            </button>
+            <button type="button" data-tab="stats" class="nav-tab flex-1 min-w-[135px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                <span>Thống kê ví tiền</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: DANH SÁCH QUÀ -->
+        <section id="panel-list" class="tab-panel space-y-5">
+            <!-- Prominent Inline Random Gift Picker & Budget Slider -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft border-2 border-rose-200/90 bg-gradient-to-br from-white/95 via-rose-50/60 to-white/90 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-burgundy text-[11px] font-bold">
+                            <span>🎲</span>
+                            <span>Bốc thăm nhanh theo ví tiền</span>
+                        </div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-burgundy">Quay ngẫu nhiên quà vừa ngân sách</h2>
+                        <p class="text-xs sm:text-sm text-stone-600">
+                            Kéo thanh ngân sách rồi bấm quay để hệ thống chọn đều ngẫu nhiên 1 món quà chưa mua.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                        <button id="inline-reset-bag-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-burgundy border border-rose-200 text-xs sm:text-sm font-semibold transition active:scale-95" title="Reset lượt quay từ đầu">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Reset lượt quay</span>
+                        </button>
+                        <button id="inline-random-pick-btn" type="button" class="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cherry to-burgundy text-white font-bold text-sm sm:text-base shadow-glow transition hover:scale-[1.02] active:scale-[0.98]">
+                            <i data-lucide="dices" class="w-5 h-5"></i>
+                            <span>Quay ngẫu nhiên quà</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Synced Inline Budget Slider -->
+                <div class="bg-white/80 rounded-2xl p-4 border border-rose-100 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <label for="inline-budget-input" class="text-xs font-semibold text-stone-600">Ngân sách hiện có:</label>
+                            <span id="inline-budget-display-label" class="font-serif text-xl font-bold text-cherry">1.000.000 ₫</span>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-semibold text-burgundy">
+                                🎁 <b id="inline-budget-match-count">0 món</b> khả dụng
+                            </span>
+                            <span id="inline-round-info" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-700">
+                                Đã quay 0/0 món
+                            </span>
+                        </div>
+                    </div>
+                    <input id="inline-budget-slider" type="range" min="100000" max="5000000" step="50000" value="1000000" class="budget-slider w-full">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center justify-between sm:justify-start gap-4 text-[11px] text-stone-400 font-medium">
+                            <span>100.000 ₫</span>
+                            <span>2.500.000 ₫</span>
+                            <span>5.000.000 ₫+</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="inline-budget-input" class="text-[11px] font-semibold text-stone-500 whitespace-nowrap">Nhập VNĐ:</label>
+                            <input id="inline-budget-input" type="number" min="50000" step="50000" value="1000000" class="w-36 px-3 py-1.5 rounded-xl bg-cream border border-rose-200 focus:border-cherry focus:ring-2 focus:ring-rose-200 outline-none text-xs font-bold text-burgundy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass-card rounded-2xl p-4 shadow-card border border-rose-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-cherry flex items-center justify-center shrink-0">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-stone-500 font-medium">Tổng món quà</p>
+                        <p id="stat-total" class="text-lg font-bold text-stone-800">0</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 shadow-card border border-rose-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-stone-500 font-medium">Đang mua / Đã chốt</p>
+                        <p id="stat-claimed" class="text-lg font-bold text-emerald-600">0</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 shadow-card border border-rose-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-stone-500 font-medium">Tổng giá trị</p>
+                        <p id="stat-budget" class="text-sm sm:text-base font-bold text-burgundy truncate">0 ₫</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 shadow-card border border-rose-100 flex flex-col justify-center gap-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-stone-500 font-medium">Vừa ví (<span id="stat-budget-cap">1.000.000 ₫</span>)</span>
+                        <span id="stat-match-pct" class="font-bold text-cherry">0%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-rose-100 overflow-hidden">
+                        <div id="stat-match-bar" class="h-full rounded-full bg-gradient-to-r from-cherry to-rose-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-pills" class="flex flex-wrap gap-2"></div>
+
+            <!-- Search & Sort Bar -->
+            <div class="glass-card rounded-2xl p-3.5 sm:p-4 shadow-card border border-rose-100 flex flex-col md:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-rose-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="search-input" type="text" placeholder="Tìm tên quà, ghi chú, danh mục..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry focus:ring-2 focus:ring-rose-200 outline-none text-sm">
+                </div>
+                <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                    <select id="status-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-xs sm:text-sm font-medium text-stone-700">
+                        <option value="all">Mọi trạng thái</option>
+                        <option value="available">🎁 Chưa mua</option>
+                        <option value="buying">🤫 Đang mua bí mật</option>
+                    </select>
+                    <select id="priority-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-xs sm:text-sm font-medium text-stone-700">
+                        <option value="all">Mọi độ ưu tiên</option>
+                        <option value="3">❤️❤️❤️ Rất thích</option>
+                        <option value="2">❤️❤️ Thích</option>
+                        <option value="1">❤️ Bình thường</option>
+                    </select>
+                    <select id="sort-select" class="px-3.5 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-xs sm:text-sm font-medium text-stone-700">
+                        <option value="newest">Mới nhất</option>
+                        <option value="price-asc">Giá: Thấp → Cao</option>
+                        <option value="price-desc">Giá: Cao → Thấp</option>
+                        <option value="priority-desc">Độ ưu tiên cao nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gifts Grid -->
+            <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden glass-card rounded-3xl p-10 text-center border border-rose-100 shadow-card space-y-4">
+                <div class="text-5xl">🎀</div>
+                <div class="space-y-1">
+                    <h3 class="font-serif text-xl font-bold text-burgundy">Chưa có món quà nào phù hợp</h3>
+                    <p class="text-sm text-stone-500">Hãy thử xóa bộ lọc hoặc thêm món quà đầu tiên vào danh sách nhé.</p>
+                </div>
+                <button id="empty-add-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cherry hover:bg-burgundy text-white text-sm font-semibold shadow-sm transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Thêm món quà đầu tiên</span>
+                </button>
+            </div>
+
+            <!-- Collapsible Gifted History Section -->
+            <div id="gifted-history-wrapper" class="pt-2">
+                <button id="toggle-gifted-btn" type="button" class="w-full glass-card rounded-2xl px-5 py-3.5 border border-rose-200/80 shadow-card flex items-center justify-between gap-3 hover:bg-rose-50/70 transition">
+                    <div class="flex items-center gap-2.5 text-left">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-check" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif font-bold text-burgundy text-sm sm:text-base">
+                                Lịch sử đã tặng (<span id="gifted-history-count">0</span>)
+                            </h3>
+                            <p class="text-[11px] text-stone-500">Những món quà đã trao tay — đã được loại khỏi wishlist chính</p>
+                        </div>
+                    </div>
+                    <i id="gifted-chevron" data-lucide="chevron-down" class="w-5 h-5 text-rose-400 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div id="gifted-history-panel" class="hidden mt-3 glass-card rounded-3xl p-4 sm:p-5 border border-rose-100 shadow-card">
+                    <div id="gifted-history-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BỐC THĂM MAY MẮN -->
+        <section id="panel-random" class="tab-panel hidden space-y-6">
+            <!-- Budget Slider Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft border border-rose-200/80 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-burgundy">Ngân sách hiện có 💰</h2>
+                        <p class="text-xs sm:text-sm text-stone-500">Kéo thanh trượt hoặc nhập số tiền để lọc đúng những món quà hợp ví nhất.</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-[11px] uppercase tracking-wider text-rose-500 font-semibold block">Mức tối đa</span>
+                        <span id="budget-display-label" class="font-serif text-2xl font-bold text-cherry">1.000.000 ₫</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <input id="budget-slider" type="range" min="100000" max="5000000" step="50000" value="1000000" class="budget-slider w-full">
+                    <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
+                        <span>100.000 ₫</span>
+                        <span>2.500.000 ₫</span>
+                        <span>5.000.000 ₫+</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+                    <div class="flex items-center gap-2">
+                        <label for="budget-input" class="text-xs font-semibold text-stone-600 whitespace-nowrap">Nhập trực tiếp (VNĐ):</label>
+                        <input id="budget-input" type="number" min="50000" step="50000" value="1000000" class="w-40 px-3.5 py-2 rounded-xl bg-cream border border-rose-200 focus:border-cherry focus:ring-2 focus:ring-rose-200 outline-none text-sm font-bold text-burgundy">
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-burgundy">
+                        <span>🎁</span>
+                        <span>Đang có <b id="budget-match-count">0 món quà</b> chưa mua vừa tầm giá</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glowing Gift-Box Spotlight -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-soft border border-rose-200/80 text-center space-y-6">
+                <div id="spotlight-box" class="relative mx-auto w-28 h-28 rounded-3xl bg-gradient-to-br from-rose-100 to-rose-200 border-2 border-rose-300 shadow-glow flex items-center justify-center text-6xl select-none transition-transform">
+                    🎁
+                    <span class="absolute -top-2 -right-2 text-2xl animate-pulse">✨</span>
+                    <span class="absolute -bottom-2 -left-2 text-xl animate-bounce">💖</span>
+                </div>
+                <div class="space-y-2 max-w-md mx-auto">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Chiếc hộp quà bí mật</h3>
+                    <p class="text-sm text-stone-600">
+                        Đang bốc thăm từ danh sách <b id="spotlight-owner-name" class="text-burgundy">Thỏ</b> với ngân sách
+                        <b id="spotlight-budget" class="text-cherry">1.000.000 ₫</b>
+                        (<b id="spotlight-match-count" class="text-burgundy">0 món</b> khả dụng).
+                    </p>
+                    <p id="spotlight-round-info" class="text-xs text-rose-500 font-semibold">
+                        Đã quay 0/0 món trong tầm giá
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                    <button id="random-pick-btn" type="button" class="btn-shimmer inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-cherry to-burgundy text-white font-bold text-base shadow-glow transition hover:scale-[1.02] active:scale-[0.98]">
+                        <i data-lucide="dices" class="w-5 h-5"></i>
+                        <span>Bốc thăm / Quay ngẫu nhiên quà</span>
+                    </button>
+                    <button id="spotlight-reset-bag-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-burgundy border border-rose-200 font-semibold text-sm transition active:scale-95">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset lượt quay</span>
+                    </button>
+                </div>
+                <p class="text-[11px] text-stone-400 max-w-md mx-auto">
+                    Sử dụng thuật toán xáo bài Fisher-Yates kết hợp <code>crypto.getRandomValues</code> đảm bảo mọi món quà được chọn đều nhau và không lặp lại cho đến khi hết vòng.
+                </p>
+            </div>
+        </section>
+
+        <!-- TAB 3: GÓC NHẮN NHỦ -->
+        <section id="panel-notes" class="tab-panel hidden space-y-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft border border-rose-200/80 space-y-4">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-burgundy">Góc nhắn nhủ &amp; Gợi ý bí mật 💌</h2>
+                    <p class="text-xs sm:text-sm text-stone-500">Ghim nhanh size áo, mùi nước hoa yêu thích hoặc lời nhắn ngọt ngào cho đối phương.</p>
+                </div>
+                <form id="note-form" class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="note-input" type="text" maxlength="140" required placeholder="VD: Em thích mùi hoa hồng nhẹ, size áo M nhé anh ơi..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream border border-rose-200 focus:border-cherry focus:ring-2 focus:ring-rose-200 outline-none text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cherry to-burgundy text-white text-sm font-semibold shadow-sm hover:opacity-95 transition shrink-0">
+                        📌 Ghim lời nhắn
+                    </button>
+                </form>
+            </div>
+
+            <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 4: THỐNG KÊ VÍ TIỀN -->
+        <section id="panel-stats" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="glass-card rounded-3xl p-6 shadow-soft border border-rose-200/80 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">💰</span>
+                        <h3 class="font-serif text-xl font-bold text-burgundy">Phân bổ theo mức giá</h3>
+                    </div>
+                    <div id="price-tier-bars" class="space-y-4"></div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 shadow-soft border border-rose-200/80 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🎀</span>
+                        <h3 class="font-serif text-xl font-bold text-burgundy">Phân bổ theo danh mục</h3>
+                    </div>
+                    <div id="category-bars" class="space-y-4"></div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 shadow-card border border-emerald-200/70 bg-emerald-50/40 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-emerald-800">
+                    <span>🎉</span>
+                    <span>Tổng số món quà đã tặng xong (đã lưu vào lịch sử)</span>
+                </div>
+                <span id="stats-gifted-total" class="px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-bold text-emerald-700">0 món</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-6 text-center text-xs text-rose-500/90 font-medium">
+        made by người yêu của anh
+    </footer>
+
+    <!-- Modal: Add / Edit Gift -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-100 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="gift-modal-title" class="font-serif text-xl font-bold text-burgundy">Thêm món quà mới</h3>
+                <button id="close-gift-modal" type="button" class="p-1.5 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-burgundy transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="gift-form" class="space-y-3.5">
+                <input id="gift-id-input" type="hidden">
+                <div>
+                    <label for="gift-title-input" class="block text-xs font-semibold text-stone-600 mb-1">Tên món quà *</label>
+                    <input id="gift-title-input" type="text" required maxlength="80" placeholder="VD: Son dưỡng Dior Addict..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="gift-category-input" class="block text-xs font-semibold text-stone-600 mb-1">Danh mục</label>
+                        <select id="gift-category-input" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                            <option value="Quần áo / Phụ kiện">👗 Quần áo / Phụ kiện</option>
+                            <option value="Mỹ phẩm / Nước hoa">💄 Mỹ phẩm / Nước hoa</option>
+                            <option value="Công nghệ">🎧 Công nghệ</option>
+                            <option value="Đồ ăn / Trải nghiệm">🍰 Đồ ăn / Trải nghiệm</option>
+                            <option value="Khác">🎁 Khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="gift-price-input" class="block text-xs font-semibold text-stone-600 mb-1">Giá dự kiến (VNĐ) *</label>
+                        <input id="gift-price-input" type="number" required min="0" step="1000" placeholder="350000" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="gift-priority-input" class="block text-xs font-semibold text-stone-600 mb-1">Mức độ yêu thích</label>
+                    <select id="gift-priority-input" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                        <option value="3">❤️❤️❤️ Rất thích (Ưu tiên số 1)</option>
+                        <option value="2">❤️❤️ Thích</option>
+                        <option value="1">❤️ Bình thường</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="gift-link-input" class="block text-xs font-semibold text-stone-600 mb-1">Link sản phẩm (tùy chọn)</label>
+                    <input id="gift-link-input" type="url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                </div>
+                <div>
+                    <label for="gift-note-input" class="block text-xs font-semibold text-stone-600 mb-1">Ghi chú chi tiết (size, màu, mùi...)</label>
+                    <textarea id="gift-note-input" rows="2" maxlength="200" placeholder="VD: Màu hồng đào, size M..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button id="cancel-gift-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cherry to-burgundy hover:opacity-95 shadow-sm">Lưu món quà</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Delete Confirmation -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 space-y-4 text-center">
+            <div class="text-4xl">🗑️</div>
+            <h3 class="font-serif text-lg font-bold text-burgundy">Xóa món quà này?</h3>
+            <p id="delete-modal-text" class="text-sm text-stone-600">Bạn có chắc muốn xóa món quà khỏi danh sách không?</p>
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+                <button id="cancel-delete-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Giữ lại</button>
+                <button id="confirm-delete-btn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700">Xóa luôn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirm Gifted -->
+    <div id="gifted-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 space-y-4 text-center">
+            <div class="text-4xl">🎉</div>
+            <h3 class="font-serif text-lg font-bold text-burgundy">Xác nhận đã tặng xong?</h3>
+            <p id="gifted-modal-text" class="text-sm text-stone-600">Xác nhận đã tặng món này? Món quà sẽ được chuyển khỏi wishlist chính vào mục Lịch sử đã tặng.</p>
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+                <button id="cancel-gifted-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Chưa, quay lại</button>
+                <button id="confirm-gifted-btn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm">Xác nhận đã tặng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Rename Profile -->
+    <div id="rename-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-burgundy">Đổi tên hiển thị ✏️</h3>
+            <input id="rename-input" type="text" maxlength="20" placeholder="VD: Bé Bông, Anh Minh..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm font-medium">
+            <div class="flex items-center justify-end gap-2">
+                <button id="cancel-rename-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Hủy</button>
+                <button id="save-rename-btn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-cherry hover:bg-burgundy">Lưu tên</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Special Day Countdown -->
+    <div id="countdown-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-burgundy">Cài đặt ngày đặc biệt 📅</h3>
+            <div class="space-y-3">
+                <div>
+                    <label for="countdown-title-input" class="block text-xs font-semibold text-stone-600 mb-1">Tên dịp kỷ niệm</label>
+                    <input id="countdown-title-input" type="text" maxlength="32" placeholder="VD: Kỷ niệm 2 năm, Sinh nhật..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                </div>
+                <div>
+                    <label for="countdown-date-input" class="block text-xs font-semibold text-stone-600 mb-1">Chọn ngày</label>
+                    <input id="countdown-date-input" type="date" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-rose-100 focus:border-cherry outline-none text-sm">
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="countdown-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Hủy</button>
+                <button id="countdown-save-btn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-cherry hover:bg-burgundy">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Random Gift Result & Shuffle Animation -->
+    <div id="random-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-100 text-center space-y-4 relative overflow-hidden">
+            <button id="close-random-modal" type="button" class="absolute top-4 right-4 p-1.5 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-burgundy transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Rolling view -->
+            <div id="random-rolling-view" class="py-6 space-y-4">
+                <div class="text-6xl inline-block shake-active">🎁</div>
+                <p class="text-xs uppercase tracking-widest text-rose-500 font-bold">Đang chọn món quà định mệnh...</p>
+                <p id="rolling-item-name" class="font-serif text-xl font-bold text-burgundy min-h-[2rem]"></p>
+            </div>
+
+            <!-- Result view -->
+            <div id="random-result-view" class="hidden space-y-4 pt-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-bold text-cherry">
+                    <span>✨</span>
+                    <span id="random-round-badge">Lượt quay 1/1 món trong tầm giá</span>
+                </div>
+                <div class="text-5xl">🎉</div>
+                <div class="space-y-1">
+                    <p id="random-result-category" class="text-xs font-semibold text-rose-500"></p>
+                    <h3 id="random-result-title" class="font-serif text-2xl font-bold text-burgundy leading-snug"></h3>
+                    <p id="random-result-price" class="text-lg font-extrabold text-cherry"></p>
+                    <p id="random-result-priority" class="text-sm"></p>
+                </div>
+                <p id="random-result-note" class="text-xs text-stone-600 bg-cream rounded-2xl p-3 border border-rose-100"></p>
+                <a id="random-result-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-cherry hover:underline">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Xem link sản phẩm</span>
+                </a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button id="reroll-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-burgundy font-semibold text-sm border border-rose-200 transition">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Quay lại</span>
+                    </button>
+                    <button id="claim-random-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-cherry to-burgundy text-white font-bold text-sm shadow-soft hover:opacity-95 transition">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                        <span>Chốt mua món này</span>
+                    </button>
+                </div>
+                <button id="gifted-random-btn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-sm border border-emerald-200 transition">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Đã tặng xong</span>
+                </button>
+            </div>
+
+            <!-- Empty view -->
+            <div id="random-empty-view" class="hidden py-4 space-y-3">
+                <div class="text-5xl">🥺</div>
+                <h3 class="font-serif text-xl font-bold text-burgundy">Chưa có món quà nào vừa tầm giá</h3>
+                <p class="text-sm text-stone-600">Hãy kéo tăng ngân sách lên một chút hoặc thêm món quà mới phù hợp hơn nhé.</p>
+                <button id="close-empty-random-btn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-cherry to-burgundy text-white text-sm font-semibold shadow-sm hover:opacity-95 transition">
+                    Đóng lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        (function () {
+            'use strict';
+
+            // --- Constants ---
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+            const SHARED_COLLECTION = 'our_wishlist_shared';
+            const SHARED_DOC_ID = 'couple_state';
+            const CATEGORY_ICONS = {
+                'Quần áo / Phụ kiện': '👗',
+                'Mỹ phẩm / Nước hoa': '💄',
+                'Công nghệ': '🎧',
+                'Đồ ăn / Trải nghiệm': '🍰',
+                'Khác': '🎁'
+            };
+            const CATEGORIES = [
+                'Quần áo / Phụ kiện',
+                'Mỹ phẩm / Nước hoa',
+                'Công nghệ',
+                'Đồ ăn / Trải nghiệm',
+                'Khác'
+            ];
+            const NOTE_COLORS = [
+                'bg-rose-50 border-rose-200',
+                'bg-pink-50 border-pink-200',
+                'bg-amber-50 border-amber-200',
+                'bg-red-50 border-red-200'
+            ];
+
+            // --- Default Sample Data ---
+            const DEFAULT_STATE = {
+                displayNames: { em: 'Thỏ', anh: 'Hiếu Minh' },
+                specialDay: { title: 'Valentine tiếp theo', date: '2027-02-14' },
+                items: [
+                    { id: 'em-1', owner: 'em', title: 'Nến thơm hương hoa hồng & gỗ', category: 'Khác', price: 150000, priority: 2, status: 'available', link: '', note: 'Mùi nhẹ nhàng, để bàn học', createdAt: 1700000001000 },
+                    { id: 'em-2', owner: 'em', title: 'Son dưỡng Dior Addict Lip Glow', category: 'Mỹ phẩm / Nước hoa', price: 350000, priority: 3, status: 'available', link: '', note: 'Màu 001 Pink hoặc 012 Rosewood', createdAt: 1700000002000 },
+                    { id: 'em-3', owner: 'em', title: 'Bữa tối omakase lãng mạn', category: 'Đồ ăn / Trải nghiệm', price: 650000, priority: 3, status: 'available', link: '', note: 'Cuối tuần đi cùng nhau nhé', createdAt: 1700000003000 },
+                    { id: 'em-4', owner: 'em', title: 'Váy linen dáng dài màu kem', category: 'Quần áo / Phụ kiện', price: 1200000, priority: 2, status: 'available', link: '', note: 'Size M nhé anh ơi', createdAt: 1700000004000 },
+                    { id: 'em-5', owner: 'em', title: 'Tai nghe chống ồn không dây', category: 'Công nghệ', price: 2500000, priority: 3, status: 'available', link: '', note: 'Màu trắng kem hoặc hồng phấn', createdAt: 1700000005000 },
+                    { id: 'anh-1', owner: 'anh', title: 'Cà phê đặc sản Arabica Cầu Đất', category: 'Đồ ăn / Trải nghiệm', price: 150000, priority: 2, status: 'available', link: '', note: 'Hạt rang vừa, pha pour over', createdAt: 1700000006000 },
+                    { id: 'anh-2', owner: 'anh', title: 'Áo thun basic cotton dày dặn', category: 'Quần áo / Phụ kiện', price: 350000, priority: 2, status: 'available', link: '', note: 'Size L, màu đen hoặc xanh navy', createdAt: 1700000007000 },
+                    { id: 'anh-3', owner: 'anh', title: 'Nước hoa mini hương gỗ trầm', category: 'Mỹ phẩm / Nước hoa', price: 650000, priority: 3, status: 'available', link: '', note: '10ml–30ml mang đi làm tiện', createdAt: 1700000008000 },
+                    { id: 'anh-4', owner: 'anh', title: 'Bàn phím cơ không dây 75%', category: 'Công nghệ', price: 1200000, priority: 3, status: 'available', link: '', note: 'Switch êm, tông xám đen', createdAt: 1700000009000 },
+                    { id: 'anh-5', owner: 'anh', title: 'Đồng hồ tối giản dây da nâu', category: 'Quần áo / Phụ kiện', price: 2500000, priority: 3, status: 'available', link: '', note: 'Mặt 40mm, phong cách cổ điển', createdAt: 1700000010000 }
+                ],
+                notes: [
+                    { id: 'n-1', owner: 'em', text: 'Size áo của em là M, giày size 37 nhé anh ơi 🎀', color: 'bg-rose-50 border-rose-200' },
+                    { id: 'n-2', owner: 'anh', text: 'Anh thích tông đen, trắng hoặc xanh navy tối giản nha 🎁', color: 'bg-amber-50 border-amber-200' },
+                    { id: 'n-3', owner: 'em', text: 'Mùi nước hoa em mê nhất là hoa hồng & gỗ ấm 🌹', color: 'bg-pink-50 border-pink-200' }
+                ]
+            };
+
+            // --- App State ---
+            let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            let db = null;
+            let auth = null;
+            let currentUser = null;
+            let isCloudReady = false;
+            let isRemoteUpdate = false;
+            let currentOwner = 'em';
+            let activeTab = 'list';
+            let selectedCategory = 'all';
+            let statusFilter = 'all';
+            let priorityFilter = 'all';
+            let searchQuery = '';
+            let sortMode = 'newest';
+            let currentBudget = 1000000;
+            let giftedHistoryOpen = false;
+            let deleteTargetId = null;
+            let giftedTargetId = null;
+            let renameTargetOwner = 'em';
+            let selectedRandomItem = null;
+            let isRolling = false;
+            let rollInterval = null;
+            let drawBag = [];
+            let drawnCountInRound = 0;
+            let roundTotalSize = 0;
+            let lastPoolKey = '';
+            let lastPickedId = null;
+
+            // --- Cloud Sync Helpers ---
+            function setSyncStatus(text, isLive = false) {
+                const syncEl = document.getElementById('sync-status');
+                if (!syncEl) return;
+                syncEl.textContent = text;
+                syncEl.className = isLive
+                    ? 'text-[10px] sm:text-xs text-emerald-600 font-semibold mt-0.5 truncate'
+                    : 'text-[10px] sm:text-xs text-rose-500 font-medium mt-0.5 truncate';
+            }
+
+            async function saveState() {
+                if (!isCloudReady || !db || !currentUser || isRemoteUpdate) {
+                    setSyncStatus('Đang chờ kết nối...', false);
+                    return;
+                }
+                try {
+                    setSyncStatus('Đang đồng bộ...', false);
+                    const stateRef = doc(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION, SHARED_DOC_ID);
+                    await setDoc(stateRef, {
+                        displayNames: state.displayNames || { em: 'Thỏ', anh: 'Hiếu Minh' },
+                        specialDay: state.specialDay || { ...DEFAULT_STATE.specialDay },
+                        items: Array.isArray(state.items) ? state.items : [],
+                        notes: Array.isArray(state.notes) ? state.notes : [],
+                        updatedAt: Date.now()
+                    });
+                    setSyncStatus('● Trực tuyến • Vừa đồng bộ', true);
+                } catch (err) {
+                    console.error('Lỗi khi đồng bộ dữ liệu:', err);
+                    setSyncStatus('Lỗi đồng bộ dữ liệu', false);
+                }
+            }
+
+            async function initCloudSync() {
+                if (!firebaseConfig) {
+                    setSyncStatus('Chế độ ngoại tuyến (chưa có cấu hình)', false);
+                    return;
+                }
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (!currentUser) return;
+
+                    isCloudReady = true;
+                    const stateRef = doc(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION, SHARED_DOC_ID);
+
+                    onSnapshot(
+                        stateRef,
+                        (snapshot) => {
+                            if (!snapshot.exists()) {
+                                // Khởi tạo dữ liệu mẫu lần đầu nếu chưa có trên hệ thống
+                                saveState();
+                                return;
+                            }
+                            const data = snapshot.data();
+                            if (!data) return;
+
+                            isRemoteUpdate = true;
+                            const names = data.displayNames || {};
+                            state = {
+                                displayNames: {
+                                    em: names.em || 'Thỏ',
+                                    anh: names.anh || 'Hiếu Minh'
+                                },
+                                specialDay: data.specialDay || { ...DEFAULT_STATE.specialDay },
+                                items: Array.isArray(data.items) ? data.items : [],
+                                notes: Array.isArray(data.notes) ? data.notes : []
+                            };
+                            resetDrawBag();
+                            render();
+                            isRemoteUpdate = false;
+                            setSyncStatus('● Trực tuyến • Đã đồng bộ hai chiều', true);
+                        },
+                        (error) => {
+                            console.error('Lỗi lắng nghe dữ liệu:', error);
+                            setSyncStatus('Mất kết nối đồng bộ', false);
+                        }
+                    );
+                } catch (err) {
+                    console.error('Không thể khởi tạo đồng bộ trực tuyến:', err);
+                    setSyncStatus('Lỗi kết nối trực tuyến', false);
+                }
+            }
+
+            // --- Utility Functions ---
+            function formatVND(amount) {
+                return Number(amount || 0).toLocaleString('vi-VN') + ' ₫';
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function renderHearts(priority) {
+                const count = Math.max(1, Math.min(3, Number(priority || 1)));
+                return '❤️'.repeat(count);
+            }
+
+            function secureRandomIndex(max) {
+                if (max <= 1) return 0;
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    const arr = new Uint32Array(1);
+                    window.crypto.getRandomValues(arr);
+                    return arr[0] % max;
+                }
+                return Math.floor(Math.random() * max);
+            }
+
+            function shuffleArray(list) {
+                const copy = list.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = secureRandomIndex(i + 1);
+                    const temp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = temp;
+                }
+                return copy;
+            }
+
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = 'pointer-events-auto rounded-2xl bg-burgundy text-white px-4 py-3 shadow-soft text-xs sm:text-sm font-medium border border-rose-400/30 transition-all duration-300';
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(-6px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2600);
+            }
+
+            function spawnAmbientParticles() {
+                const container = document.getElementById('ambient-particles');
+                if (!container) return;
+                const glyphs = ['❤️', '💖', '✨', '🌸', '💕'];
+                container.innerHTML = '';
+                for (let i = 0; i < 14; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'bg-particle';
+                    el.textContent = glyphs[i % glyphs.length];
+                    el.style.left = `${(i * 7.1 + 2) % 97}%`;
+                    el.style.fontSize = `${14 + (i % 4) * 4}px`;
+                    el.style.animationDuration = `${12 + (i % 5) * 3}s`;
+                    el.style.animationDelay = `-${i * 1.4}s`;
+                    container.appendChild(el);
+                }
+            }
+
+            function fireConfetti() {
+                const colors = ['#DC2626', '#E11D48', '#FDA4AF', '#FECDD3', '#F59E0B', '#FFFFFF'];
+                for (let i = 0; i < 40; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'confetti-piece';
+                    p.style.left = `${Math.random() * 100}vw`;
+                    p.style.width = `${6 + Math.random() * 7}px`;
+                    p.style.height = `${8 + Math.random() * 9}px`;
+                    p.style.background = colors[i % colors.length];
+                    p.style.animationDuration = `${1.8 + Math.random() * 1.2}s`;
+                    p.style.animationDelay = `${Math.random() * 0.2}s`;
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 3300);
+                }
+            }
+
+            // --- Draw Bag Logic ---
+            function getEligibleGifts() {
+                return state.items.filter(item =>
+                    item.owner === currentOwner &&
+                    (item.status || 'available') === 'available' &&
+                    Number(item.price || 0) <= currentBudget
+                );
+            }
+
+            function resetDrawBag() {
+                drawBag = [];
+                drawnCountInRound = 0;
+                roundTotalSize = 0;
+                lastPoolKey = '';
+            }
+
+            function drawNextGift() {
+                const eligible = getEligibleGifts();
+                if (eligible.length === 0) return null;
+
+                const poolKey = `${currentOwner}|${currentBudget}|` + eligible.map(i => i.id).sort().join(',');
+                if (poolKey !== lastPoolKey || drawBag.length === 0) {
+                    drawBag = shuffleArray(eligible.map(i => i.id));
+                    // Avoid repeating the immediately previous item if pool has >= 2 items
+                    if (drawBag.length > 1 && drawBag[0] === lastPickedId) {
+                        const swapIdx = 1 + secureRandomIndex(drawBag.length - 1);
+                        const tmp = drawBag[0];
+                        drawBag[0] = drawBag[swapIdx];
+                        drawBag[swapIdx] = tmp;
+                    }
+                    drawnCountInRound = 0;
+                    roundTotalSize = drawBag.length;
+                    lastPoolKey = poolKey;
+                }
+
+                const pickedId = drawBag.shift();
+                drawnCountInRound += 1;
+                lastPickedId = pickedId;
+                return eligible.find(i => i.id === pickedId) || eligible[0];
+            }
+
+            // --- Render Helpers ---
+            function updateNamesUI() {
+                const emName = state.displayNames.em || 'Thỏ';
+                const anhName = state.displayNames.anh || 'Hiếu Minh';
+                document.getElementById('name-em-label').textContent = emName;
+                document.getElementById('name-anh-label').textContent = anhName;
+                document.getElementById('hero-em-name').textContent = emName;
+                document.getElementById('hero-anh-name').textContent = anhName;
+                document.getElementById('spotlight-owner-name').textContent = currentOwner === 'em' ? emName : anhName;
+            }
+
+            function updateProfileButtons() {
+                const emBtn = document.getElementById('switch-em-btn');
+                const anhBtn = document.getElementById('switch-anh-btn');
+                const activeCls = 'profile-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cherry to-burgundy text-white shadow-sm';
+                const idleCls = 'profile-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50';
+                emBtn.className = currentOwner === 'em' ? activeCls : idleCls;
+                anhBtn.className = currentOwner === 'anh' ? activeCls : idleCls;
+            }
+
+            function updateCountdownUI() {
+                const titleEl = document.getElementById('countdown-title');
+                const daysEl = document.getElementById('countdown-days');
+                const labelEl = document.getElementById('countdown-date-label');
+                const sd = state.specialDay || { title: 'Ngày đặc biệt', date: '' };
+                titleEl.innerHTML = `<span>${escapeHtml(sd.title || 'Ngày đặc biệt')}</span> <i data-lucide="pencil" class="w-3 h-3 opacity-80"></i>`;
+
+                if (!sd.date) {
+                    daysEl.textContent = '-- ngày';
+                    labelEl.textContent = 'Chạm để chọn ngày';
+                    return;
+                }
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const target = new Date(sd.date + 'T00:00:00');
+                const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    daysEl.textContent = `Còn ${diffDays} ngày`;
+                } else if (diffDays === 0) {
+                    daysEl.textContent = 'Hôm nay! 🎉';
+                } else {
+                    daysEl.textContent = `Đã qua ${Math.abs(diffDays)} ngày`;
+                }
+                labelEl.textContent = target.toLocaleDateString('vi-VN');
+            }
+
+            function updateBudgetUI() {
+                const eligible = getEligibleGifts();
+                const displayTotal = roundTotalSize > 0 ? roundTotalSize : eligible.length;
+                const formatted = formatVND(currentBudget);
+
+                // Spotlight tab UI
+                document.getElementById('budget-display-label').textContent = formatted;
+                document.getElementById('stat-budget-cap').textContent = formatted;
+                document.getElementById('budget-match-count').textContent = `${eligible.length} món quà`;
+                document.getElementById('spotlight-budget').textContent = formatted;
+                document.getElementById('spotlight-match-count').textContent = `${eligible.length} món`;
+                document.getElementById('spotlight-round-info').textContent =
+                    `Đã quay ${drawnCountInRound}/${displayTotal} món trong tầm giá`;
+
+                // Inline card UI on Tab 1
+                document.getElementById('inline-budget-display-label').textContent = formatted;
+                document.getElementById('inline-budget-match-count').textContent = `${eligible.length} món`;
+                document.getElementById('inline-round-info').textContent =
+                    `Đã quay ${drawnCountInRound}/${displayTotal} món`;
+
+                // Keep both sliders & inputs synchronized
+                const clamped = Math.min(5000000, Math.max(100000, currentBudget));
+                document.getElementById('budget-slider').value = clamped;
+                document.getElementById('budget-input').value = currentBudget;
+                document.getElementById('inline-budget-slider').value = clamped;
+                document.getElementById('inline-budget-input').value = currentBudget;
+            }
+
+            function renderCategoryPills(ownerItems) {
+                const container = document.getElementById('category-pills');
+                const counts = { all: ownerItems.length };
+                ownerItems.forEach(item => {
+                    const cat = item.category || 'Khác';
+                    counts[cat] = (counts[cat] || 0) + 1;
+                });
+                const list = ['all', ...CATEGORIES];
+                container.innerHTML = list.map(cat => {
+                    const active = selectedCategory === cat;
+                    const label = cat === 'all' ? '✨ Tất cả' : `${CATEGORY_ICONS[cat] || '🎁'} ${cat}`;
+                    const count = counts[cat] || 0;
+                    return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${active ? 'bg-cherry text-white border-cherry shadow-sm' : 'bg-white/85 text-stone-600 border-rose-200 hover:bg-rose-50 hover:text-burgundy'}">
+                        <span>${label}</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/25 text-white' : 'bg-rose-50 text-rose-500'}">${count}</span>
+                    </button>`;
+                }).join('');
+
+                container.querySelectorAll('.cat-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedCategory = btn.dataset.cat;
+                        render();
+                    });
+                });
+            }
+
+            function renderGiftsGrid(ownerItems) {
+                const grid = document.getElementById('gifts-grid');
+                const empty = document.getElementById('empty-state');
+
+                let filtered = ownerItems.filter(item => {
+                    const status = item.status || 'available';
+                    const matchesStatus = statusFilter === 'all' || status === statusFilter;
+                    const matchesCat = selectedCategory === 'all' || (item.category || 'Khác') === selectedCategory;
+                    const matchesPriority = priorityFilter === 'all' || String(item.priority) === priorityFilter;
+                    const q = searchQuery.trim().toLowerCase();
+                    const matchesSearch = !q ||
+                        (item.title || '').toLowerCase().includes(q) ||
+                        (item.note || '').toLowerCase().includes(q) ||
+                        (item.category || '').toLowerCase().includes(q);
+                    return matchesStatus && matchesCat && matchesPriority && matchesSearch;
+                });
+
+                filtered.sort((a, b) => {
+                    if (sortMode === 'price-asc') return Number(a.price || 0) - Number(b.price || 0);
+                    if (sortMode === 'price-desc') return Number(b.price || 0) - Number(a.price || 0);
+                    if (sortMode === 'priority-desc') return Number(b.priority || 1) - Number(a.priority || 1);
+                    return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                grid.innerHTML = filtered.map(item => {
+                    const status = item.status || 'available';
+                    const fitsBudget = status === 'available' && Number(item.price || 0) <= currentBudget;
+                    const cat = item.category || 'Khác';
+                    const icon = CATEGORY_ICONS[cat] || '🎁';
+                    return `<article class="glass-card card-lift rounded-3xl p-5 shadow-card border ${fitsBudget ? 'border-rose-300 ring-1 ring-rose-100' : 'border-rose-100'} flex flex-col justify-between gap-4 hover:shadow-soft">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-100 text-[11px] font-semibold text-burgundy">
+                                    <span>${icon}</span>
+                                    <span>${escapeHtml(cat)}</span>
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" data-edit-id="${escapeHtml(item.id)}" class="p-1.5 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-burgundy transition" title="Sửa món quà">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button type="button" data-delete-id="${escapeHtml(item.id)}" class="p-1.5 rounded-xl text-stone-400 hover:bg-red-50 hover:text-red-600 transition" title="Xóa món quà">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-stone-800 leading-snug">${escapeHtml(item.title)}</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-base font-extrabold text-cherry">${formatVND(item.price)}</span>
+                                <span class="text-xs">${renderHearts(item.priority)}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${fitsBudget ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">✓ Vừa ngân sách</span>` : ''}
+                                ${status === 'buying' ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-700">🤫 Đang mua bí mật</span>` : ''}
+                            </div>
+                            ${item.note ? `<p class="text-xs text-stone-600 bg-cream rounded-xl p-2.5 border border-rose-100 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rose-100/80">
+                            ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-cherry hover:underline">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span>Xem link</span>
+                            </a>` : `<span></span>`}
+                            <button type="button" data-mark-gifted-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition active:scale-95">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                <span>Đã tặng xong</span>
+                            </button>
+                        </div>
+                    </article>`;
+                }).join('');
+
+                grid.querySelectorAll('[data-edit-id]').forEach(btn => {
+                    btn.addEventListener('click', () => openGiftModal(btn.dataset.editId));
+                });
+                grid.querySelectorAll('[data-delete-id]').forEach(btn => {
+                    btn.addEventListener('click', () => openDeleteModal(btn.dataset.deleteId));
+                });
+                grid.querySelectorAll('[data-mark-gifted-id]').forEach(btn => {
+                    btn.addEventListener('click', () => openGiftedModal(btn.dataset.markGiftedId));
+                });
+            }
+
+            function renderGiftedHistory(giftedItems) {
+                const countEl = document.getElementById('gifted-history-count');
+                const listEl = document.getElementById('gifted-history-list');
+                const panelEl = document.getElementById('gifted-history-panel');
+                const chevronEl = document.getElementById('gifted-chevron');
+
+                countEl.textContent = giftedItems.length;
+                if (giftedHistoryOpen) {
+                    panelEl.classList.remove('hidden');
+                    chevronEl.classList.add('rotate-180');
+                } else {
+                    panelEl.classList.add('hidden');
+                    chevronEl.classList.remove('rotate-180');
+                }
+
+                if (giftedItems.length === 0) {
+                    listEl.innerHTML = `<p class="text-center text-xs sm:text-sm text-stone-500 py-4">Chưa có món quà nào được đánh dấu đã tặng xong.</p>`;
+                    return;
+                }
+
+                const sorted = giftedItems.slice().sort((a, b) => Number(b.giftedAt || 0) - Number(a.giftedAt || 0));
+                listEl.innerHTML = sorted.map(item => {
+                    const cat = item.category || 'Khác';
+                    const icon = CATEGORY_ICONS[cat] || '🎁';
+                    const dateStr = item.giftedAt ? new Date(item.giftedAt).toLocaleDateString('vi-VN') : 'Hôm nay';
+                    return `<div class="rounded-2xl p-3.5 sm:p-4 bg-white/90 border border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-bold text-stone-700">${icon} ${escapeHtml(item.title)}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">Đã tặng • ${dateStr}</span>
+                            </div>
+                            <p class="text-xs text-stone-500">
+                                <span class="font-semibold text-cherry">${formatVND(item.price)}</span>
+                                ${item.note ? ` • ${escapeHtml(item.note)}` : ''}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" data-restore-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-burgundy border border-rose-200 text-[11px] font-semibold transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Khôi phục</span>
+                            </button>
+                            <button type="button" data-delete-gifted-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-semibold transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>Xóa hẳn</span>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                listEl.querySelectorAll('[data-restore-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = state.items.findIndex(i => i.id === btn.dataset.restoreId);
+                        if (idx !== -1) {
+                            state.items[idx].status = 'available';
+                            delete state.items[idx].giftedAt;
+                            resetDrawBag();
+                            saveState();
+                            render();
+                            showToast(`Đã khôi phục "${state.items[idx].title}" về wishlist! 🎁`);
+                        }
+                    });
+                });
+
+                listEl.querySelectorAll('[data-delete-gifted-id]').forEach(btn => {
+                    btn.addEventListener('click', () => openDeleteModal(btn.dataset.deleteGiftedId));
+                });
+            }
+
+            function renderNotes() {
+                const grid = document.getElementById('notes-grid');
+                if (!state.notes || state.notes.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center border border-rose-100 text-sm text-stone-500">Chưa có lời nhắn nào. Hãy ghim lời nhắn đầu tiên nhé! 💌</div>`;
+                    return;
+                }
+                grid.innerHTML = state.notes.map(note => {
+                    const ownerLabel = state.displayNames[note.owner] || (note.owner === 'em' ? 'Thỏ' : 'Hiếu Minh');
+                    return `<div class="card-lift rounded-3xl p-5 border shadow-card ${note.color || 'bg-rose-50 border-rose-200'} flex flex-col justify-between gap-4 min-h-[125px]">
+                        <p class="text-sm text-stone-700 leading-relaxed font-medium">"${escapeHtml(note.text)}"</p>
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-burgundy/80">
+                            <span>📌 ${escapeHtml(ownerLabel)}</span>
+                            <button type="button" data-delete-note="${escapeHtml(note.id)}" class="p-1.5 rounded-lg hover:bg-white/60 text-stone-400 hover:text-red-600 transition" title="Gỡ lời nhắn">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                grid.querySelectorAll('[data-delete-note]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.notes = state.notes.filter(n => n.id !== btn.dataset.deleteNote);
+                        saveState();
+                        renderNotes();
+                        if (window.lucide) lucide.createIcons();
+                        showToast('Đã gỡ lời nhắn.');
+                    });
+                });
+            }
+
+            function renderAnalytics(ownerItems) {
+                const denom = Math.max(1, ownerItems.length);
+                const tiers = [
+                    { label: 'Dưới 300.000 ₫', match: p => p < 300000, color: 'from-rose-300 to-rose-400' },
+                    { label: '300.000 ₫ – 800.000 ₫', match: p => p >= 300000 && p <= 800000, color: 'from-rose-400 to-cherry' },
+                    { label: '800.000 ₫ – 1.500.000 ₫', match: p => p > 800000 && p <= 1500000, color: 'from-cherry to-crimson' },
+                    { label: 'Trên 1.500.000 ₫', match: p => p > 1500000, color: 'from-crimson to-burgundy' }
+                ];
+                document.getElementById('price-tier-bars').innerHTML = tiers.map(t => {
+                    const count = ownerItems.filter(i => t.match(Number(i.price || 0))).length;
+                    const pct = ownerItems.length ? Math.round((count / denom) * 100) : 0;
+                    return `<div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span class="text-stone-700">${t.label}</span>
+                            <span class="text-burgundy">${count} món (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r ${t.color} transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                document.getElementById('category-bars').innerHTML = CATEGORIES.map(cat => {
+                    const count = ownerItems.filter(i => (i.category || 'Khác') === cat).length;
+                    const pct = ownerItems.length ? Math.round((count / denom) * 100) : 0;
+                    return `<div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span class="text-stone-700">${CATEGORY_ICONS[cat] || '🎁'} ${escapeHtml(cat)}</span>
+                            <span class="text-cherry">${count} món (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-rose-400 to-burgundy transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            // --- Master Render ---
+            function render() {
+                updateNamesUI();
+                updateProfileButtons();
+                updateCountdownUI();
+                updateBudgetUI();
+
+                const ownerAllItems = state.items.filter(i => i.owner === currentOwner);
+                const ownerItems = ownerAllItems.filter(i => (i.status || 'available') !== 'gifted');
+                const giftedItems = ownerAllItems.filter(i => i.status === 'gifted');
+                const claimedCount = ownerItems.filter(i => (i.status || 'available') === 'buying').length;
+                const totalValue = ownerItems.reduce((sum, i) => sum + Number(i.price || 0), 0);
+                const availableItems = ownerItems.filter(i => (i.status || 'available') === 'available');
+                const matchedItems = availableItems.filter(i => Number(i.price || 0) <= currentBudget);
+                const matchPct = availableItems.length ? Math.round((matchedItems.length / availableItems.length) * 100) : 0;
+
+                document.getElementById('stat-total').textContent = ownerItems.length;
+                document.getElementById('stat-claimed').textContent = claimedCount;
+                document.getElementById('stat-budget').textContent = formatVND(totalValue);
+                document.getElementById('stat-match-pct').textContent = `${matchPct}%`;
+                document.getElementById('stat-match-bar').style.width = `${matchPct}%`;
+                document.getElementById('hero-match-pct').textContent = `${matchPct}%`;
+                document.getElementById('hero-match-bar').style.width = `${matchPct}%`;
+                document.getElementById('stats-gifted-total').textContent = `${giftedItems.length} món`;
+
+                renderCategoryPills(ownerItems);
+                renderGiftsGrid(ownerItems);
+                renderGiftedHistory(giftedItems);
+                renderNotes();
+                renderAnalytics(ownerItems);
+
+                if (window.lucide) lucide.createIcons();
+            }
+
+            // --- Tab Switching ---
+            function switchTab(tabName) {
+                activeTab = tabName;
+                const activeCls = 'nav-tab flex-1 min-w-[130px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-crimson to-cherry text-white shadow-sm';
+                const idleCls = 'nav-tab flex-1 min-w-[130px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-burgundy hover:bg-rose-50';
+                document.querySelectorAll('.nav-tab').forEach(btn => {
+                    btn.className = btn.dataset.tab === tabName ? activeCls : idleCls;
+                });
+                document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+                const targetPanel = document.getElementById(`panel-${tabName}`);
+                if (targetPanel) targetPanel.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            // --- Modal Controls ---
+            function showModal(id) {
+                const el = document.getElementById(id);
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+
+            function hideModal(id) {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+
+            function openGiftModal(editId) {
+                const form = document.getElementById('gift-form');
+                form.reset();
+                const titleEl = document.getElementById('gift-modal-title');
+                if (editId) {
+                    const item = state.items.find(i => i.id === editId);
+                    if (!item) return;
+                    titleEl.textContent = 'Chỉnh sửa món quà';
+                    document.getElementById('gift-id-input').value = item.id;
+                    document.getElementById('gift-title-input').value = item.title || '';
+                    document.getElementById('gift-category-input').value = item.category || 'Khác';
+                    document.getElementById('gift-price-input').value = item.price || 0;
+                    document.getElementById('gift-priority-input').value = item.priority || 2;
+                    document.getElementById('gift-link-input').value = item.link || '';
+                    document.getElementById('gift-note-input').value = item.note || '';
+                } else {
+                    titleEl.textContent = 'Thêm món quà mới';
+                    document.getElementById('gift-id-input').value = '';
+                }
+                showModal('gift-modal');
+            }
+
+            function openDeleteModal(id) {
+                const item = state.items.find(i => i.id === id);
+                if (!item) return;
+                deleteTargetId = id;
+                document.getElementById('delete-modal-text').textContent = `Bạn có chắc muốn xóa "${item.title}" khỏi danh sách?`;
+                showModal('delete-modal');
+            }
+
+            function openGiftedModal(id) {
+                const item = state.items.find(i => i.id === id);
+                if (!item) return;
+                giftedTargetId = id;
+                document.getElementById('gifted-modal-text').textContent = `Xác nhận đã tặng "${item.title}"? Món quà sẽ được chuyển khỏi wishlist chính vào mục Lịch sử đã tặng.`;
+                showModal('gifted-modal');
+            }
+
+            function openRenameModal(owner) {
+                renameTargetOwner = owner;
+                document.getElementById('rename-input').value = state.displayNames[owner] || '';
+                showModal('rename-modal');
+            }
+
+            // --- Randomizer Flow ---
+            function startRandomRoll() {
+                if (isRolling) return;
+                const eligible = getEligibleGifts();
+                showModal('random-modal');
+
+                const rollingView = document.getElementById('random-rolling-view');
+                const resultView = document.getElementById('random-result-view');
+                const emptyView = document.getElementById('random-empty-view');
+
+                if (eligible.length === 0) {
+                    rollingView.classList.add('hidden');
+                    resultView.classList.add('hidden');
+                    emptyView.classList.remove('hidden');
+                    return;
+                }
+
+                isRolling = true;
+                emptyView.classList.add('hidden');
+                resultView.classList.add('hidden');
+                rollingView.classList.remove('hidden');
+
+                const rollingNameEl = document.getElementById('rolling-item-name');
+                const spotlightBox = document.getElementById('spotlight-box');
+                if (spotlightBox) spotlightBox.classList.add('shake-active');
+
+                let ticks = 0;
+                const maxTicks = 12;
+                clearInterval(rollInterval);
+                rollInterval = setInterval(() => {
+                    const preview = eligible[secureRandomIndex(eligible.length)];
+                    rollingNameEl.textContent = preview.title;
+                    ticks += 1;
+                    if (ticks >= maxTicks) {
+                        clearInterval(rollInterval);
+                        isRolling = false;
+                        if (spotlightBox) spotlightBox.classList.remove('shake-active');
+                        const picked = drawNextGift();
+                        showRandomResult(picked);
+                    }
+                }, 90);
+            }
+
+            function showRandomResult(item) {
+                if (!item) return;
+                selectedRandomItem = item;
+                document.getElementById('random-rolling-view').classList.add('hidden');
+                document.getElementById('random-empty-view').classList.add('hidden');
+                document.getElementById('random-result-view').classList.remove('hidden');
+
+                document.getElementById('random-round-badge').textContent =
+                    `Lượt quay ${drawnCountInRound}/${roundTotalSize} món trong tầm giá`;
+                document.getElementById('random-result-category').textContent =
+                    `${CATEGORY_ICONS[item.category] || '🎁'} ${item.category || 'Khác'}`;
+                document.getElementById('random-result-title').textContent = item.title;
+                document.getElementById('random-result-price').textContent = formatVND(item.price);
+                document.getElementById('random-result-priority').textContent = renderHearts(item.priority);
+
+                const noteEl = document.getElementById('random-result-note');
+                if (item.note) {
+                    noteEl.textContent = item.note;
+                    noteEl.classList.remove('hidden');
+                } else {
+                    noteEl.classList.add('hidden');
+                }
+
+                const linkEl = document.getElementById('random-result-link');
+                if (item.link) {
+                    linkEl.href = item.link;
+                    linkEl.classList.remove('hidden');
+                } else {
+                    linkEl.classList.add('hidden');
+                }
+
+                updateBudgetUI();
+                fireConfetti();
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function closeRandomModal() {
+                clearInterval(rollInterval);
+                isRolling = false;
+                const spotlightBox = document.getElementById('spotlight-box');
+                if (spotlightBox) spotlightBox.classList.remove('shake-active');
+                hideModal('random-modal');
+            }
+
+            // --- Bind All Events Once ---
+            function bindEvents() {
+                // Share button
+                document.getElementById('share-btn').addEventListener('click', () => {
+                    const temp = document.createElement('textarea');
+                    temp.value = window.location.href;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Đã copy link! Gửi cho người ấy nhé 💕');
+                    } catch (e) {
+                        showToast('Không thể copy tự động, hãy copy trên thanh địa chỉ.');
+                    }
+                    temp.remove();
+                });
+
+                // Profile switcher & rename
+                document.getElementById('switch-em-btn').addEventListener('click', () => {
+                    currentOwner = 'em';
+                    selectedCategory = 'all';
+                    resetDrawBag();
+                    render();
+                });
+                document.getElementById('switch-anh-btn').addEventListener('click', () => {
+                    currentOwner = 'anh';
+                    selectedCategory = 'all';
+                    resetDrawBag();
+                    render();
+                });
+                document.getElementById('rename-em-btn').addEventListener('click', () => openRenameModal('em'));
+                document.getElementById('rename-anh-btn').addEventListener('click', () => openRenameModal('anh'));
+                document.getElementById('cancel-rename-btn').addEventListener('click', () => hideModal('rename-modal'));
+                document.getElementById('save-rename-btn').addEventListener('click', () => {
+                    const val = document.getElementById('rename-input').value.trim();
+                    if (val) {
+                        state.displayNames[renameTargetOwner] = val;
+                        saveState();
+                        render();
+                        showToast('Đã cập nhật tên hiển thị! ✨');
+                    }
+                    hideModal('rename-modal');
+                });
+
+                // Countdown modal
+                document.getElementById('edit-countdown-btn').addEventListener('click', () => {
+                    document.getElementById('countdown-title-input').value = state.specialDay.title || '';
+                    document.getElementById('countdown-date-input').value = state.specialDay.date || '';
+                    showModal('countdown-modal');
+                });
+                document.getElementById('countdown-cancel-btn').addEventListener('click', () => hideModal('countdown-modal'));
+                document.getElementById('countdown-save-btn').addEventListener('click', () => {
+                    state.specialDay = {
+                        title: document.getElementById('countdown-title-input').value.trim() || 'Ngày đặc biệt',
+                        date: document.getElementById('countdown-date-input').value
+                    };
+                    saveState();
+                    render();
+                    hideModal('countdown-modal');
+                    showToast('Đã lưu ngày đặc biệt! 💕');
+                });
+
+                // Navigation tabs
+                document.querySelectorAll('.nav-tab').forEach(btn => {
+                    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+                });
+
+                // Add / Edit gift modal
+                document.getElementById('open-add-modal-btn').addEventListener('click', () => openGiftModal(null));
+                document.getElementById('empty-add-btn').addEventListener('click', () => openGiftModal(null));
+                document.getElementById('close-gift-modal').addEventListener('click', () => hideModal('gift-modal'));
+                document.getElementById('cancel-gift-btn').addEventListener('click', () => hideModal('gift-modal'));
+
+                document.getElementById('gift-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('gift-id-input').value;
+                    const payload = {
+                        title: document.getElementById('gift-title-input').value.trim(),
+                        category: document.getElementById('gift-category-input').value,
+                        price: Math.max(0, Number(document.getElementById('gift-price-input').value || 0)),
+                        priority: Number(document.getElementById('gift-priority-input').value || 2),
+                        link: document.getElementById('gift-link-input').value.trim(),
+                        note: document.getElementById('gift-note-input').value.trim()
+                    };
+                    if (!payload.title) return;
+
+                    if (id) {
+                        const idx = state.items.findIndex(i => i.id === id);
+                        if (idx !== -1) {
+                            state.items[idx] = { ...state.items[idx], ...payload };
+                            showToast('Đã cập nhật món quà! 🎀');
+                        }
+                    } else {
+                        state.items.unshift({
+                            id: 'g-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                            owner: currentOwner,
+                            status: 'available',
+                            createdAt: Date.now(),
+                            ...payload
+                        });
+                        showToast('Đã thêm món quà mới! 🎁');
+                    }
+                    resetDrawBag();
+                    saveState();
+                    render();
+                    hideModal('gift-modal');
+                });
+
+                // Delete modal
+                document.getElementById('cancel-delete-btn').addEventListener('click', () => hideModal('delete-modal'));
+                document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+                    if (deleteTargetId) {
+                        state.items = state.items.filter(i => i.id !== deleteTargetId);
+                        deleteTargetId = null;
+                        resetDrawBag();
+                        saveState();
+                        render();
+                        showToast('Đã xóa món quà.');
+                    }
+                    hideModal('delete-modal');
+                });
+
+                // Gifted confirmation modal
+                document.getElementById('cancel-gifted-btn').addEventListener('click', () => {
+                    giftedTargetId = null;
+                    hideModal('gifted-modal');
+                });
+                document.getElementById('confirm-gifted-btn').addEventListener('click', () => {
+                    if (giftedTargetId) {
+                        const idx = state.items.findIndex(i => i.id === giftedTargetId);
+                        if (idx !== -1) {
+                            const title = state.items[idx].title;
+                            state.items[idx].status = 'gifted';
+                            state.items[idx].giftedAt = Date.now();
+                            resetDrawBag();
+                            saveState();
+                            render();
+                            fireConfetti();
+                            showToast(`Đã tặng xong "${title}" và chuyển vào Lịch sử đã tặng! 🎉`);
+                        }
+                        giftedTargetId = null;
+                    }
+                    hideModal('gifted-modal');
+                    closeRandomModal();
+                });
+
+                // Toggle Gifted History drawer
+                document.getElementById('toggle-gifted-btn').addEventListener('click', () => {
+                    giftedHistoryOpen = !giftedHistoryOpen;
+                    const giftedItems = state.items.filter(i => i.owner === currentOwner && i.status === 'gifted');
+                    renderGiftedHistory(giftedItems);
+                    if (window.lucide) lucide.createIcons();
+                });
+
+                // Search, Filter, Sort
+                document.getElementById('search-input').addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    render();
+                });
+                document.getElementById('status-filter').addEventListener('change', (e) => {
+                    statusFilter = e.target.value;
+                    render();
+                });
+                document.getElementById('priority-filter').addEventListener('change', (e) => {
+                    priorityFilter = e.target.value;
+                    render();
+                });
+                document.getElementById('sort-select').addEventListener('change', (e) => {
+                    sortMode = e.target.value;
+                    render();
+                });
+
+                // Synced Budget sliders & direct inputs (both Tab 1 inline & Tab 2 spotlight)
+                function handleBudgetChange(rawVal) {
+                    const val = Math.max(50000, Number(rawVal) || 100000);
+                    currentBudget = val;
+                    resetDrawBag();
+                    render();
+                }
+                document.getElementById('budget-slider').addEventListener('input', (e) => handleBudgetChange(e.target.value));
+                document.getElementById('budget-input').addEventListener('input', (e) => handleBudgetChange(e.target.value));
+                document.getElementById('inline-budget-slider').addEventListener('input', (e) => handleBudgetChange(e.target.value));
+                document.getElementById('inline-budget-input').addEventListener('input', (e) => handleBudgetChange(e.target.value));
+
+                // Reset draw-bag buttons (both inline & spotlight)
+                function handleManualResetBag() {
+                    resetDrawBag();
+                    updateBudgetUI();
+                    showToast('Đã reset lượt quay! Sẵn sàng vòng mới 🎲');
+                }
+                document.getElementById('inline-reset-bag-btn').addEventListener('click', handleManualResetBag);
+                document.getElementById('spotlight-reset-bag-btn').addEventListener('click', handleManualResetBag);
+
+                // Randomizer modal buttons (both inline & spotlight)
+                document.getElementById('inline-random-pick-btn').addEventListener('click', startRandomRoll);
+                document.getElementById('random-pick-btn').addEventListener('click', startRandomRoll);
+                document.getElementById('reroll-btn').addEventListener('click', startRandomRoll);
+                document.getElementById('close-random-modal').addEventListener('click', closeRandomModal);
+                document.getElementById('close-empty-random-btn').addEventListener('click', closeRandomModal);
+                document.getElementById('claim-random-btn').addEventListener('click', () => {
+                    if (!selectedRandomItem) return;
+                    const idx = state.items.findIndex(i => i.id === selectedRandomItem.id);
+                    if (idx !== -1) {
+                        state.items[idx].status = 'buying';
+                        saveState();
+                        resetDrawBag();
+                        render();
+                        showToast(`Đã chốt bí mật "${selectedRandomItem.title}"! 🤫💕`);
+                    }
+                    closeRandomModal();
+                });
+                document.getElementById('gifted-random-btn').addEventListener('click', () => {
+                    if (!selectedRandomItem) return;
+                    openGiftedModal(selectedRandomItem.id);
+                });
+
+                // Love notes form
+                document.getElementById('note-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const noteInput = document.getElementById('note-input');
+                    const text = noteInput.value.trim();
+                    if (!text) return;
+                    state.notes.unshift({
+                        id: 'n-' + Date.now(),
+                        owner: currentOwner,
+                        text,
+                        color: NOTE_COLORS[state.notes.length % NOTE_COLORS.length]
+                    });
+                    noteInput.value = '';
+                    saveState();
+                    renderNotes();
+                    if (window.lucide) lucide.createIcons();
+                    showToast('Đã ghim lời nhắn ngọt ngào! 💌');
+                });
+            }
+
+            // --- Initialize ---
+            spawnAmbientParticles();
+            bindEvents();
+            render();
+            initCloudSync();
+        })();
+    </script>
+</body>
+</html>
